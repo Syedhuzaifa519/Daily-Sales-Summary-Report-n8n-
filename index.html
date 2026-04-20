@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Sales Summary Automation</title>
+    <meta name="description" content="Dashboard showcasing the Daily Sales Summary n8n automation workflow.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <main class="dashboard">
+        <header class="dashboard-header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>AutoFlow<span class="highlight">Analytics</span></h1>
+            </div>
+            <p class="subtitle">Daily Sales Summary Automation (n8n)</p>
+        </header>
+
+        <section class="workflow-visualizer">
+            <h2>Workflow Architecture</h2>
+            <div class="nodes-container">
+                <div class="node" data-type="trigger">
+                    <div class="node-icon"><i class="far fa-clock"></i></div>
+                    <div class="node-content">
+                        <h3>Schedule Trigger</h3>
+                        <p>Runs daily at 09:00</p>
+                    </div>
+                </div>
+                <div class="connector"><i class="fas fa-arrow-right"></i></div>
+                <div class="node" data-type="action">
+                    <div class="node-icon"><i class="fas fa-globe"></i></div>
+                    <div class="node-content">
+                        <h3>HTTP Request</h3>
+                        <p>Fetch Orders Data</p>
+                    </div>
+                </div>
+                <div class="connector"><i class="fas fa-arrow-right"></i></div>
+                <div class="node" data-type="process">
+                    <div class="node-icon"><i class="fas fa-calculator"></i></div>
+                    <div class="node-content">
+                        <h3>Summarize</h3>
+                        <p>Aggregate Last 24h</p>
+                    </div>
+                </div>
+                <div class="connector"><i class="fas fa-arrow-right"></i></div>
+                <div class="node-split">
+                    <div class="node" data-type="notify">
+                        <div class="node-icon"><i class="far fa-envelope"></i></div>
+                        <div class="node-content">
+                            <h3>Email Send</h3>
+                            <p>Daily Report</p>
+                        </div>
+                    </div>
+                    <div class="node mt-3" data-type="notify">
+                        <div class="node-icon"><i class="fab fa-slack"></i></div>
+                        <div class="node-content">
+                            <h3>Slack Message</h3>
+                            <p>Revenue Alert</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="live-preview">
+            <div class="preview-header">
+                <h2>Generated Report Preview</h2>
+                <div class="status-badge"><span class="pulse"></span> Live Simulation</div>
+            </div>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <div class="metric-data">
+                        <span class="label">Total Orders (Last 24h)</span>
+                        <span class="value counter" data-target="156">0</span>
+                    </div>
+                </div>
+                <div class="metric-card highlight-card">
+                    <div class="metric-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="metric-data">
+                        <span class="label">Total Revenue</span>
+                        <span class="value">$<span class="counter" data-target="14520.50" data-decimals="2">0.00</span></span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="metric-data">
+                        <span class="label">Avg Order Value</span>
+                        <span class="value">$<span class="counter" data-target="93.08" data-decimals="2">0.00</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="notification-mockup">
+                <div class="mockup-header">
+                    <i class="fab fa-slack"></i> <b>Sales Alerts</b> | 09:01 AM Today
+                </div>
+                <div class="mockup-body">
+                    <p>📊 <b>Daily Sales Summary generated!</b></p>
+                    <p><b>Total Orders:</b> 156 | <b>Revenue:</b> $14520.50 | <b>Avg Order:</b> $93.08</p>
+                    <button class="action-btn" id="triggerBtn"><i class="fas fa-play"></i> Run Manually</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
